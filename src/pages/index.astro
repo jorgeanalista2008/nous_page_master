@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+
+const projects = [
+  {
+    category: "Comercio y gestión", name: "Shop Master", initials: "SM",
+    description: "Una plataforma de comercio electrónico y gestión de ventas con inventario, punto de venta y facturación.",
+    stack: ["PHP", "CodeIgniter", "MySQL"], url: "https://github.com/jorgeanalista2008/bodeshop_master", tone: "commerce",
+  },
+  {
+    category: "Software empresarial", name: "Soporte Guslaya", initials: "SG",
+    description: "Un sistema para registrar y dar seguimiento a reparaciones, equipos y clientes.",
+    stack: ["TypeScript", "Next.js", "React"], url: "https://github.com/jorgeanalista2008/soporte.guslaya", tone: "support",
+  },
+  {
+    category: "IA y automatización", name: "Brain Meta App", initials: "BM",
+    description: "Una plataforma de automatización y observabilidad con Gemini y WhatsApp Cloud API.",
+    stack: ["Next.js", "Node.js", "PostgreSQL"], url: "https://github.com/jorgeanalista2008/brain_meta_app", tone: "brain",
+  },
+];
+const skills = [
+  { name: "TypeScript", icon: "typescript" }, { name: "React", icon: "react" },
+  { name: "Next.js", icon: "nextdotjs" }, { name: "Node.js", icon: "nodedotjs" },
+  { name: "NestJS", icon: "nestjs" }, { name: "PHP", icon: "php" },
+  { name: "Laravel", icon: "laravel" }, { name: "Flutter", icon: "flutter" },
+  { name: "PostgreSQL", icon: "postgresql" }, { name: "MySQL", icon: "mysql" },
+  { name: "Docker", icon: "docker" },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jorge Flores, desarrollador full-stack. Software empresarial, aplicaciones web y soluciones digitales." />
+    <meta name="theme-color" content="#090e1a" />
+    <title>Jorge Flores — Desarrollador Full-Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header wrap">
+      <a class="brand" href="#inicio" aria-label="Jorge Flores, ir al inicio"><span class="brand-mark">j<span>.</span></span><span>jorge<span class="brand-accent">.dev</span></span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="header-link" href="https://github.com/jorgeanalista2008">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="contenido">
+      <section class="hero wrap" id="inicio">
+        <div class="hero-animation" aria-hidden="true"><canvas id="code-canvas"></canvas></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="eyebrow"><span class="status-dot"></span> HOLA, SOY JORGE FLORES</p>
+        <h1>Transformo ideas en <span>software que resuelve.</span></h1>
+        <p class="hero-description">Desarrollador full-stack en Venezuela. Creo aplicaciones web y soluciones empresariales pensadas para las personas y los negocios.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-highlights" aria-label="Áreas de trabajo">
+          <div><span>01</span><strong>Aplicaciones web</strong></div>
+          <div><span>02</span><strong>Sistemas empresariales</strong></div>
+          <div><span>03</span><strong>Integraciones y automatización</strong></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="proyectos">
+        <div class="section-heading"><div><p class="section-kicker">MI TRABAJO</p><h2>Ideas hechas realidad<span class="accent">.</span></h2><p>Una selección de proyectos que exploran distintas formas de resolver problemas.</p></div><a class="section-link" href="https://github.com/jorgeanalista2008?tab=repositories">Ver todos en GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="project-slider" aria-label="Proyectos destacados">
+          <div class="project-grid" id="project-list" tabindex="0" aria-label="Lista de proyectos; desplázate para ver más">
+          {projects.map((project, index) => (
+            <article class="project-card">
+              <div class:list={["project-visual", project.tone]} aria-hidden="true"><div class="visual-grid"></div><span class="visual-number">{String(index + 1).padStart(2, "0")} / PROYECTO</span><div class="visual-icon">{project.initials}<span>.</span></div><span class="visual-code">&lt; construir /&gt;</span></div>
+              <div class="project-body"><p class="project-category">{project.category}</p><h3>{project.name}</h3><p class="project-description">{project.description}</p><div class="project-stack">{project.stack.map((item) => <span>{item}</span>)}</div><a class="project-link" href={project.url} aria-label={`Ver ${project.name} en GitHub`}>Ver proyecto <span aria-hidden="true">↗</span></a></div>
+            </article>
+          ))}
+          </div>
+          <div class="slider-controls" hidden>
+            <span>Explora mis proyectos</span>
+            <div>
+              <button type="button" class="slider-button" data-direction="previous" aria-label="Proyectos anteriores" aria-controls="project-list">←</button>
+              <button type="button" class="slider-button" data-direction="next" aria-label="Proyectos siguientes" aria-controls="project-list">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-section" id="sobre-mi"><div class="wrap about-grid"><div><p class="section-kicker">UN POCO SOBRE MÍ</p><h2>Detrás del código<span class="accent">.</span></h2><p class="about-intro">Tecnología con propósito, desde la idea hasta el producto.</p></div><div class="about-content"><p>Soy Jorge Flores, desarrollador full-stack en Venezuela. Me apasiona transformar requerimientos de negocio en productos digitales sólidos, mantenibles y centrados en las personas.</p><p>Mi experiencia incluye sistemas empresariales ERP y CRM, facturación electrónica, plataformas SaaS y modernización de sistemas. También me interesa la automatización y la integración de servicios.</p><h3>Algunas tecnologías con las que trabajo</h3><div class="skills">{skills.map((skill) => <div class="skill"><div class="skill-screen"><img src={`${import.meta.env.BASE_URL}icons/tech/${skill.icon}.svg`} alt="" width="40" height="40" loading="lazy" /></div><span class="skill-name">{skill.name}</span><div class="skill-controls" aria-hidden="true"><i></i><b></b><b></b></div></div>)}</div></div></div></section>
+
+      <section class="section wrap" id="contacto"><div class="contact-card"><div class="contact-glow" aria-hidden="true"></div><p class="section-kicker">CONECTEMOS</p><h2>¿Tienes una idea?<br /><span>Hablemos de ella.</span></h2><p>Si tienes un proyecto en mente o quieres conversar sobre tecnología, estaré encantado de escucharte.</p><div class="contact-actions"><a class="button primary" href="mailto:jorge.analista2008@gmail.com">Escríbeme un correo <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/jgeflores/">LinkedIn <span aria-hidden="true">↗</span></a></div><a class="more-links" href="https://linktr.ee/jorge_flores_dev">Encuéntrame en otras plataformas ↗</a></div></section>
+    </main>
+    <footer class="footer wrap"><a class="brand" href="#inicio"><span class="brand-mark">j<span>.</span></span><span>jorge<span class="brand-accent">.dev</span></span></a><p>Desarrollado por Jorge Flores · Venezuela</p><div><a href="https://github.com/jorgeanalista2008">GitHub</a><a href="https://www.linkedin.com/in/jgeflores/">LinkedIn</a><a href="#inicio">Volver arriba ↑</a></div></footer>
+    <script src="../scripts/hero-animation.js"></script>
+    <script src="../scripts/project-slider.js"></script>
+  </body>
+</html>
